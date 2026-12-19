@@ -1,9 +1,11 @@
 import { createEffect, createSignal, onSettled, Show } from "solid-js";
 import { useI18n } from "../i18n";
 import { appUrlWithRoom, clearRoomUrl, loadRoomUrl, saveRoomUrl } from "../lib/whisperr";
+import { clearActiveTeacher } from "../lib/teachers";
 import { DEMO_CAPTIONS, demoCaption } from "../lib/demo";
 import { QrCode } from "../components/QrCode";
 import { RoomLinkForm } from "../components/RoomLinkForm";
+import { TeachersCard } from "../components/TeachersCard";
 import { Icon } from "../components/Icon";
 import { InlineStatus, StatusChip } from "../components/ui";
 
@@ -144,6 +146,8 @@ export function ClassPage() {
         </section>
       </Show>
 
+      <TeachersCard roomUrl={roomUrl()} onSelectTeacher={(url) => setRoomUrl(url)} />
+
       <section class="card animate-fade-up p-5 sm:p-6">
         <div class="flex items-center justify-between gap-4">
           <h2 class="flex items-center gap-2 text-xl font-bold text-teal-950">
@@ -190,7 +194,7 @@ export function ClassPage() {
           <RoomLinkForm initialValue={roomUrl()} onSaved={(url) => setRoomUrl(url)} />
         </div>
         {roomUrl() && (
-          <button type="button" onClick={() => { clearRoomUrl(); setRoomUrl(""); }} class="mt-4 inline-flex min-h-12 items-center gap-2 rounded-xl border border-red-200 px-5 text-base font-semibold text-red-700 transition-colors hover:bg-red-50">
+          <button type="button" onClick={() => { clearRoomUrl(); clearActiveTeacher(); setRoomUrl(""); }} class="mt-4 inline-flex min-h-12 items-center gap-2 rounded-xl border border-red-200 px-5 text-base font-semibold text-red-700 transition-colors hover:bg-red-50">
             {t().common.clear}
           </button>
         )}

@@ -14,6 +14,26 @@ this document is the long version. Live demo: https://welcomeclass.vercel.app
 
 No student account is needed. Students open a link or scan a QR code.
 
+## Students: scan the teacher QR, save named teachers
+
+Each teacher shows their own student QR code (Teacher setup → Student QR,
+or the Class screen once a room is connected). The code opens this app
+with that teacher's room link in it.
+
+On the Class screen, tap **Scan QR** and point the rear camera at the
+code. The app reads it, checks that it really is a class link, and asks
+for a name for that teacher (for example "Ana — Maths"). The teacher is
+then saved on that device, and tapping their name joins their class.
+A student with several teachers saves each one once and switches between
+them with one tap; the active teacher is the one whose room is connected.
+
+If the camera is unavailable, a photo of the QR code can be uploaded
+instead, or the room link can be pasted by hand. Saved teachers are
+stored only in the browser's localStorage on that device: no accounts,
+no database, nothing sent to a server. A teacher can be renamed from
+their row, and deleted with the two-tap delete button (deleting the
+active teacher also disconnects that class).
+
 ## Quick start (3 steps)
 
 1. **Room link** — paste the Whisperr room link in Teacher setup.

@@ -3,6 +3,8 @@ import { useI18n } from "../i18n";
 import { appUrlWithRoom, clearRoomUrl, loadRoomUrl } from "../lib/whisperr";
 import { QrCode } from "../components/QrCode";
 import { RoomLinkForm } from "../components/RoomLinkForm";
+import { TeachersCard } from "../components/TeachersCard";
+import { clearActiveTeacher } from "../lib/teachers";
 import { Icon } from "../components/Icon";
 
 const GUIDE_URL = "https://github.com/datoga/welcomeclass/blob/main/docs/teacher-guide.md";
@@ -48,11 +50,13 @@ export function TeacherPage() {
           <RoomLinkForm initialValue={roomUrl()} onSaved={(url) => setRoomUrl(url)} />
         </div>
         {roomUrl() && (
-          <button type="button" onClick={() => { clearRoomUrl(); setRoomUrl(""); }} class="mt-4 inline-flex min-h-12 items-center gap-2 rounded-xl border border-red-200 px-5 text-base font-semibold text-red-700 transition-colors hover:bg-red-50">
+          <button type="button" onClick={() => { clearRoomUrl(); clearActiveTeacher(); setRoomUrl(""); }} class="mt-4 inline-flex min-h-12 items-center gap-2 rounded-xl border border-red-200 px-5 text-base font-semibold text-red-700 transition-colors hover:bg-red-50">
             {t().teacher.roomClear}
           </button>
         )}
       </section>
+
+      <TeachersCard roomUrl={roomUrl()} onSelectTeacher={(url) => setRoomUrl(url)} />
 
       {roomUrl() && (
         <section class="card animate-fade-up p-5 text-center sm:p-6">

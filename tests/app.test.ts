@@ -5,6 +5,125 @@ import { flattenKeys } from "../src/i18n";
 import { isWhisperrRoomUrl } from "../src/lib/whisperr";
 import { findPhraseTranslation, PHRASES } from "../src/lib/phrasebook";
 import { DEMO_CAPTIONS, DEMO_PHRASE_IDS, demoCaption } from "../src/lib/demo";
+import {
+  activeTeacher,
+  addTeacher,
+  loadTeachers,
+  parseScannedQr,
+  parseTeachers,
+  removeTeacher,
+  renameTeacher,
+  saveTeachers,
+  setActiveTeacher,
+  suggestTeacherName,
+  TEACHERS_STORAGE_KEY,
+} from "../src/lib/teachers";
+import { ROOM_STORAGE_KEY } from "../src/lib/whisperr";
+
+const ROOM = "https://whisperr.co/app/room?id=abc123";
+const ROOM2 = "https://app.whisperr.co/app/room?id=xyz789";
+
+describe("QR scanning", () => {
+  it("accepts a Whisperr room URL directly", () => {
+    expect(parseScannedQr(ROOM)).toBe(ROOM);
+  });
+
+  it("accepts a WelcomeClass app link carrying a room", () => {
+    const app = `https://welcomeclass.vercel.app/?room=${encodeURIComponent(ROOM)}`;
+    expect(parseScannedQr(app)).toBe(ROOM);
+    expect(parseScannedQr(`http://localhost:5173/?room=${encodeURIComponent(ROOM2)}`)).toBe(ROOM2);
+  });
+
+  it("accepts an app link without a scheme", () => {
+    expect(parseScannedQr(`welcomeclass.vercel.app/?room=${encodeURIComponent(ROOM)}`)).toBe(ROOM);
+  });
+
+  it("rejects unrelated QR content", () => {
+    expect(parseScannedQr("https://example.com/hello")).toBeNull();
+    expect(parseScannedQr("https://welcomeclass.vercel.app/")).toBeNull();
+    expect(parseScannedQr("https://welcomeclass.vercel.app/?room=https://example.com/room?id=1")).toBeNull();
+    expect(parseScannedQr("")).toBeNull();
+    expect(parseScannedQr("not a url at all")).toBeNull();
+  });
+});
+
+describe("teachers (localStorage only)", () => {
+  const mockStorage = () => {
+    const store = new Map<string, string>();
+    const storage = {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => void store.set(k, v),
+      removeItem: (k: string) => void store.delete(k),
+      clear: () => store.clear(),
+      get length() {
+        return store.size;
+      },
+      key: (i: number) => [...store.keys()][i] ?? null,
+    };
+    Object.assign(globalThis, { localStorage: storage });
+    return store;
+  };
+
+  it("parses, dedupes and drops invalid stored teachers", () => {
+    const parsed = parseTeachers(
+      JSON.stringify([
+        { id: "1", name: "Ana", roomUrl: ROOM, createdAt: "2026-01-01T00:00:00.000Z" },
+        { id: "2", name: "Ana again", roomUrl: ROOM, createdAt: "2026-01-01T00:00:00.000Z" },
+        { id: "3", name: "Bad", roomUrl: "https://example.com", createdAt: "" },
+        { name: "No room" },
+      ]),
+    );
+    expect(parsed).toHaveLength(1);
+    expect(parsed[0].name).toBe("Ana");
+    expect(parseTeachers("not json")).toEqual([]);
+    expect(parseTeachers(null)).toEqual([]);
+  });
+
+  it("adds, dedupes by room, renames and removes", () => {
+    const first = addTeacher([], "Ana", ROOM);
+    expect(first).not.toBeNull();
+    const list = first!.teachers;
+    expect(list).toHaveLength(1);
+    expect(list[0].name).toBe("Ana");
+    const dup = addTeacher(list, "Someone else", ROOM);
+    expect(dup!.teachers).toHaveLength(1);
+    expect(dup!.teacher.name).toBe("Ana");
+    expect(addTeacher(list, "Bad", "https://example.com")).toBeNull();
+    const renamed = renameTeacher(list, list[0].id, "  Ana García  ");
+    expect(renamed[0].name).toBe("Ana García");
+    expect(renameTeacher(list, list[0].id, "   ")).toEqual(list);
+    expect(removeTeacher(renamed, list[0].id)).toEqual([]);
+  });
+
+  it("suggests unused default names", () => {
+    expect(suggestTeacherName([])).toBe("Teacher 1");
+    const added = addTeacher([], "", ROOM)!;
+    expect(added.teacher.name).toBe("Teacher 1");
+    expect(suggestTeacherName(added.teachers)).toBe("Teacher 2");
+  });
+
+  it("persists to localStorage and resolves the active teacher by room", () => {
+    mockStorage();
+    const added = addTeacher([], "Ana", ROOM)!;
+    saveTeachers(added.teachers);
+    const loaded = loadTeachers();
+    expect(loaded).toHaveLength(1);
+    expect(loaded[0].name).toBe("Ana");
+    setActiveTeacher(loaded[0]);
+    expect(activeTeacher(loadTeachers(), ROOM)?.name).toBe("Ana");
+    expect(activeTeacher(loadTeachers(), ROOM2)).toBeUndefined();
+  });
+
+  it("seeds one teacher from a legacy single room URL", () => {
+    const store = mockStorage();
+    store.set(ROOM_STORAGE_KEY, ROOM);
+    const loaded = loadTeachers();
+    expect(loaded).toHaveLength(1);
+    expect(loaded[0].name).toBe("Teacher 1");
+    expect(loaded[0].roomUrl).toBe(ROOM);
+    expect(JSON.parse(store.get(TEACHERS_STORAGE_KEY)!)).toHaveLength(1);
+  });
+});
 
 describe("i18n key parity", () => {
   it("en and es have the same keys", () => {

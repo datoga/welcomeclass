@@ -2,9 +2,15 @@ import { createContext, createSignal, useContext, type Accessor } from "solid-js
 import type { JSX } from "@solidjs/web";
 import { en, type Locale } from "./locales/en";
 import { es } from "./locales/es";
+import { landingEn, landingEs, type LandingLocale } from "./locales/landing";
 
 export type Language = "en" | "es";
-export const LOCALES: Record<Language, Locale> = { en, es };
+/** Full locale: in-app strings plus the landing page strings. */
+export type AppLocale = Locale & { landing: LandingLocale };
+export const LOCALES: Record<Language, AppLocale> = {
+  en: { ...en, landing: landingEn },
+  es: { ...es, landing: landingEs },
+};
 const STORAGE_KEY = "welcomeclass:language";
 
 export function detectLanguage(): Language {
@@ -20,10 +26,10 @@ export function detectLanguage(): Language {
 }
 
 interface I18nContextValue {
-  locale: Accessor<Locale>;
+  locale: Accessor<AppLocale>;
   language: Accessor<Language>;
   setLanguage: (lang: Language) => void;
-  t: Accessor<Locale>;
+  t: Accessor<AppLocale>;
 }
 
 const I18nContext = createContext<I18nContextValue>();

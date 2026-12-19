@@ -25,7 +25,13 @@ export type IconName =
   | "refresh"
   | "alert"
   | "arrow"
-  | "shield";
+  | "shield"
+  | "scan"
+  | "edit"
+  | "trash"
+  | "plus"
+  | "image"
+  | "x";
 
 const PATHS: Record<IconName, string> = {
   class: "M4 5h16v14H4z M4 9h16 M8 5v14",
@@ -55,6 +61,12 @@ const PATHS: Record<IconName, string> = {
   alert: "M12 3l10 18H2z M12 10v5 M12 18.5h.01",
   arrow: "M4 12h16 M14 6l6 6-6 6",
   shield: "M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z M9 12l2 2 4-4",
+  scan: "M4 8V4h4 M16 4h4v4 M20 16v4h-4 M8 20H4v-4 M4 12h16",
+  edit: "M4 20h4L20 8l-4-4L4 16z M13 7l4 4",
+  trash: "M4 7h16 M9 7V4h6v3 M6 7l1 13h10l1-13 M10 11v6 M14 11v6",
+  plus: "M12 5v14 M5 12h14",
+  image: "M4 5h16v14H4z M4 16l4-4 4 4 3-3 5 5",
+  x: "M6 6l12 12 M18 6L6 18",
 };
 
 export function Icon(props: { name: IconName; size?: number; label?: string }) {

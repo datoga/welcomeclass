@@ -45,7 +45,7 @@ class is labelled Live.
 
 1. The teacher starts a Whisperr broadcast: source language Spanish, target language Russian, Share Link on.
 2. The teacher pastes the room link into **Teacher setup**. A student QR code is generated.
-3. Students scan the QR code (or open the app link with `?room=<encoded-whisperr-room-url>`) and land on the Class screen with the live room connected.
+3. Students scan the teacher's QR code with the camera in the app (Class → Scan QR), or open the app link with `?room=<encoded-whisperr-room-url>`, and land on the Class screen with the live room connected. A student can save several named teachers (for example "Ana — Maths" and "Carlos — Science") and switch between them with one tap; teachers are stored only in that browser's localStorage, with no accounts and nothing sent to a server.
 4. Students follow the captions, use Speak for quick questions, and Read for pages and worksheets.
 
 Translation works in layers: the built-in phrasebook and dictionary first, an optional translation provider through the Hono API second, and a clear "No offline translation for this phrase yet" message when neither can help. The app is fully usable with the phrasebook alone.
@@ -56,6 +56,11 @@ Three steps in the app: paste the room link, show the student QR code,
 restart the broadcast when the free session stops (~2 min). Two flavours
 — teacher phone, or PC plus microphone — plus the restart checklist and
 troubleshooting live in the full guide: [`docs/teacher-guide.md`](docs/teacher-guide.md).
+
+Students can also scan a teacher's QR code from the Class screen
+("Scan QR") and save several named teachers on the device, switching
+between them with one tap. Teachers are stored only in the browser's
+localStorage; there are no accounts and nothing is sent to a server.
 
 ## Whisperr free limit and restart flow
 
@@ -84,6 +89,7 @@ Students can choose their own reading language inside the Whisperr room when ava
 | TypeScript | 7.1.2 |
 | Tesseract.js (browser OCR) | 7.0.0 |
 | qrcode | 1.5.4 |
+| jsQR (camera QR scanning, lazy-loaded) | 1.4.0 |
 | Vitest | 5.1.2 |
 
 Versions were verified against npm at install time and are pinned in `package.json`. The lockfile (`pnpm-lock.yaml`) is committed.
@@ -131,6 +137,7 @@ See `.env.example`.
 ## Privacy notes for minors
 
 - No accounts. Students open a link or scan a QR code.
+- Saved teachers (name + room link) live only in the browser's localStorage on that device. They are never sent to a server, and deleting them in the app removes them.
 - No analytics by default.
 - This app does not store audio or photos. Speech recognition and OCR run in the browser; captured photos stay on the device and are never uploaded by this app.
 - The Whisperr room itself is run by the teacher's Whisperr account and is subject to Whisperr's own terms and privacy policy. The school should review them.
