@@ -15,7 +15,16 @@ export type IconName =
   | "check"
   | "timer"
   | "book"
-  | "globe";
+  | "globe"
+  | "search"
+  | "download"
+  | "chevron"
+  | "phone"
+  | "laptop"
+  | "refresh"
+  | "alert"
+  | "arrow"
+  | "shield";
 
 const PATHS: Record<IconName, string> = {
   class: "M4 5h16v14H4z M4 9h16 M8 5v14",
@@ -35,6 +44,15 @@ const PATHS: Record<IconName, string> = {
   timer: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7v5l3 2",
   book: "M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M4 19a2 2 0 0 1 2-2h13",
   globe: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M3 12h18 M12 3a15 15 0 0 1 0 18 M12 3a15 15 0 0 0 0 18",
+  search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M21 21l-4.5-4.5",
+  download: "M12 3v12 M6 11l6 6 6-6 M4 21h16",
+  chevron: "M6 9l6 6 6-6",
+  phone: "M7 3h3l2 5-2.5 1.5a12 12 0 0 0 5 5L16 12l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 5 5a2 2 0 0 1 2-2z",
+  laptop: "M4 6h16v10H4z M2 19h20",
+  refresh: "M20 12a8 8 0 1 1-2.3-5.6 M20 3v5h-5",
+  alert: "M12 3l10 18H2z M12 10v5 M12 18.5h.01",
+  arrow: "M4 12h16 M14 6l6 6-6 6",
+  shield: "M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z M9 12l2 2 4-4",
 };
 
 export function Icon(props: { name: IconName; size?: number; label?: string }) {

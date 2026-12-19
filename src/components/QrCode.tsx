@@ -1,6 +1,7 @@
-import { createEffect, createSignal } from "solid-js";
+import { createEffect, createSignal, Show } from "solid-js";
 import QRCode from "qrcode";
 import { useI18n } from "../i18n";
+import { Icon } from "./Icon";
 
 export function QrCode(props: { value: string; size?: number }) {
   const { t } = useI18n();
@@ -18,12 +19,28 @@ export function QrCode(props: { value: string; size?: number }) {
     },
   );
   return (
-    <>
-      {dataUrl() ? (
-        <img src={dataUrl()} alt={t().classScreen.qrTitle} width={props.size ?? 256} height={props.size ?? 256} class="mx-auto h-auto w-56 rounded-lg border border-teal-900/10 bg-white p-2" />
-      ) : (
-        <p class="text-slate-500">{t().common.loading}</p>
-      )}
-    </>
+    <div>
+      <Show
+        when={dataUrl()}
+        fallback={
+          <div class="skeleton mx-auto h-56 w-56 rounded-xl" role="status" aria-label={t().common.loading} />
+        }
+      >
+        <img
+          src={dataUrl()}
+          alt={t().classScreen.qrTitle}
+          width={props.size ?? 256}
+          height={props.size ?? 256}
+          class="mx-auto h-auto w-56 rounded-xl border border-slate-200 bg-white p-3 shadow-sm"
+        />
+        <a
+          href={dataUrl()}
+          download="welcomeclass-qr.png"
+          class="btn-secondary mx-auto mt-4"
+        >
+          <Icon name="download" size={20} /> {t().classScreen.qrDownload}
+        </a>
+      </Show>
+    </div>
   );
 }

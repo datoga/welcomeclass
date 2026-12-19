@@ -1,10 +1,12 @@
-import { createSignal, For, Show } from "solid-js";
+import { createMemo, createSignal, For, Show } from "solid-js";
 import { useI18n } from "../i18n";
 import { PHRASES, type LanguageCode } from "../lib/phrasebook";
 import { speakText, stopSpeaking, translateText } from "../lib/translate";
 import { Icon } from "../components/Icon";
+import { CardHeading, InlineStatus, PageHeader } from "../components/ui";
 
 type Direction = "ru-es" | "es-ru";
+type PhraseFilter = "all" | "student" | "teacher";
 
 declare global {
   interface Window {
@@ -34,6 +36,9 @@ export function SpeakPage() {
   const [error, setError] = createSignal("");
   const [typed, setTyped] = createSignal("");
   const [speaking, setSpeaking] = createSignal(false);
+  const [translating, setTranslating] = createSignal(false);
+  const [query, setQuery] = createSignal("");
+  const [filter, setFilter] = createSignal<PhraseFilter>("all");
 
   const source = (): LanguageCode => (direction() === "ru-es" ? "ru" : "es");
   const target = (): LanguageCode => (direction() === "ru-es" ? "es" : "ru");
@@ -45,13 +50,18 @@ export function SpeakPage() {
     setHeard(text);
     setFallback("");
     setTranslation("");
-    const result = await translateText(text, source(), target());
-    if (result.translation) {
-      setTranslation(result.translation);
-      speakText(result.translation, target());
-      setSpeaking(true);
-    } else {
-      setFallback(result.fallbackReason ?? t().speakScreen.noOffline);
+    setTranslating(true);
+    try {
+      const result = await translateText(text, source(), target());
+      if (result.translation) {
+        setTranslation(result.translation);
+        speakText(result.translation, target());
+        setSpeaking(true);
+      } else {
+        setFallback(result.fallbackReason ?? t().speakScreen.noOffline);
+      }
+    } finally {
+      setTranslating(false);
     }
   };
 
@@ -85,65 +95,101 @@ export function SpeakPage() {
     }
   };
 
+  const filteredPhrases = createMemo(() => {
+    const q = query().trim().toLowerCase();
+    return PHRASES.filter((p) => {
+      if (filter() !== "all" && p.category !== filter()) return false;
+      if (!q) return true;
+      return p.ru.toLowerCase().includes(q) || p.es.toLowerCase().includes(q) || p.en.toLowerCase().includes(q);
+    });
+  });
+
   const directionButton = (dir: Direction, label: string, desc: string) => (
     <button
       type="button"
       onClick={() => setDirection(dir)}
       aria-pressed={direction() === dir ? "true" : "false"}
-      class={`min-h-20 flex-1 rounded-xl border-2 px-4 py-3 text-left ${
-        direction() === dir ? "border-teal-800 bg-teal-800 text-white" : "border-teal-800/40 bg-white text-teal-950 hover:border-teal-800"
+      class={`min-h-20 flex-1 rounded-xl border-2 px-4 py-3 text-left transition-all ${
+        direction() === dir
+          ? "border-teal-800 bg-teal-800 text-white shadow-md"
+          : "border-slate-200 bg-white text-teal-950 hover:border-teal-800/60 hover:bg-teal-50/50"
       }`}
     >
-      <span class="block text-xl font-bold">{label}</span>
-      <span class={`block text-base ${direction() === dir ? "text-teal-100" : "text-slate-600"}`}>{desc}</span>
+      <span class="flex items-center justify-between gap-2">
+        <span class="block text-xl font-bold">{label}</span>
+        <span class={`rounded-full px-2.5 py-0.5 text-sm font-bold ${direction() === dir ? "bg-white/20 text-white" : "bg-teal-50 text-teal-800"}`}>
+          {dir === "ru-es" ? "RU → ES" : "ES → RU"}
+        </span>
+      </span>
+      <span class={`mt-0.5 block text-base ${direction() === dir ? "text-teal-100" : "text-slate-600"}`}>{desc}</span>
+    </button>
+  );
+
+  const filterButton = (value: PhraseFilter, label: string) => (
+    <button
+      type="button"
+      onClick={() => setFilter(value)}
+      aria-pressed={filter() === value ? "true" : "false"}
+      class={`min-h-10 rounded-full px-4 text-sm font-bold transition-colors ${
+        filter() === value ? "bg-teal-800 text-white shadow-sm" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+      }`}
+    >
+      {label}
     </button>
   );
 
   return (
-    <div class="space-y-6">
-      <header>
-        <h1 class="text-3xl font-bold">{t().speakScreen.title}</h1>
-        <p class="mt-1 text-lg text-slate-600">{t().speakScreen.subtitle}</p>
-      </header>
+    <div class="space-y-5">
+      <PageHeader eyebrow={t().speakScreen.eyebrow} title={t().speakScreen.title} subtitle={t().speakScreen.subtitle} />
 
-      <section class="rounded-xl bg-white p-5 shadow-sm">
-        <h2 class="text-lg font-semibold">{t().speakScreen.directionLabel}</h2>
-        <div class="mt-3 flex flex-col gap-3 sm:flex-row">
+      <section class="card animate-fade-up p-5 sm:p-6">
+        <h2 class="eyebrow">{t().speakScreen.directionLabel}</h2>
+        <div class="mt-3 flex flex-col gap-3 sm:flex-row" role="group" aria-label={t().speakScreen.directionLabel}>
           {directionButton("ru-es", t().speakScreen.iSpeak, t().speakScreen.iSpeakDesc)}
           {directionButton("es-ru", t().speakScreen.listen, t().speakScreen.listenDesc)}
         </div>
       </section>
 
-      <section class="rounded-xl bg-white p-5 text-center shadow-sm">
+      <section class="card animate-fade-up p-5 text-center sm:p-6">
         <button
           type="button"
           onClick={toggleListening}
           disabled={listening() || !recognitionSupported()}
           aria-label={t().speakScreen.micStart}
-          class={`mx-auto flex h-28 w-28 items-center justify-center rounded-full text-white shadow-lg ${
-            listening() ? "animate-pulse bg-red-700" : "bg-teal-800 hover:bg-teal-900"
-          } disabled:opacity-50`}
+          class={`mx-auto flex h-28 w-28 items-center justify-center rounded-full text-white shadow-lg transition-all ${
+            listening() ? "animate-pulse-ring bg-red-600" : "bg-teal-800 hover:scale-[1.03] hover:bg-teal-900"
+          } disabled:opacity-50 disabled:hover:scale-100`}
         >
           <Icon name="mic" size={48} />
         </button>
-        <p class="mt-3 text-xl font-semibold">{listening() ? t().speakScreen.listening : t().speakScreen.micStart}</p>
-        {!recognitionSupported() && <p class="mt-2 text-base text-slate-600">{t().speakScreen.micUnsupported}</p>}
-        {error() && (
-          <p role="alert" class="mt-2 text-base font-medium text-red-700">
-            {error()}
+        <Show
+          when={listening()}
+          fallback={<p class="mt-4 text-xl font-semibold text-teal-950">{t().speakScreen.micStart}</p>}
+        >
+          <p class="mt-4 flex items-center justify-center gap-2 text-xl font-semibold text-red-700" role="status">
+            <span class="flex h-5 items-end gap-0.5" aria-hidden="true">
+              {[0, 1, 2, 3].map((i) => (
+                <span class="eq-bar h-5" style={{ "animation-delay": `${i * 0.15}s` }} />
+              ))}
+            </span>
+            {t().speakScreen.listening}
           </p>
+        </Show>
+        {!recognitionSupported() && <p class="mx-auto mt-2 max-w-md text-base text-slate-600">{t().speakScreen.micUnsupported}</p>}
+        {error() && (
+          <div class="mx-auto mt-3 max-w-md"><InlineStatus kind="error">{error()}</InlineStatus></div>
         )}
       </section>
 
-      <section class="rounded-xl bg-white p-5 shadow-sm">
-        <label for="typed-phrase" class="block text-lg font-semibold">
+      <section class="card animate-fade-up p-5 sm:p-6">
+        <label for="typed-phrase" class="block text-lg font-semibold text-teal-950">
           {t().speakScreen.typeLabel}
         </label>
         <div class="mt-3 flex flex-col gap-3 sm:flex-row">
           <input
             id="typed-phrase"
             type="text"
-            class="min-h-12 flex-1 rounded-lg border border-slate-300 px-4 text-base"
+            class="input flex-1"
             placeholder={t().speakScreen.typePlaceholder}
             value={typed()}
             onInput={(e) => setTyped(e.currentTarget.value)}
@@ -151,25 +197,28 @@ export function SpeakPage() {
               if (e.key === "Enter") void doTranslate(typed());
             }}
           />
-          <button
-            type="button"
-            onClick={() => void doTranslate(typed())}
-            class="min-h-12 rounded-lg bg-teal-800 px-6 text-base font-semibold text-white hover:bg-teal-900"
-          >
-            {t().speakScreen.translateButton}
+          <button type="button" onClick={() => void doTranslate(typed())} disabled={translating()} class="btn-primary shrink-0">
+            {translating() ? t().speakScreen.translating : t().speakScreen.translateButton}
           </button>
         </div>
 
-        <Show when={heard()}>
-          <div class="mt-5">
-            <p class="text-sm font-semibold uppercase tracking-wide text-slate-500">{t().speakScreen.recognized}</p>
-            <p class="mt-1 text-2xl font-semibold">{heard()}</p>
+        <Show when={translating()}>
+          <div class="mt-5 space-y-3" role="status" aria-label={t().speakScreen.translating}>
+            <div class="skeleton h-6 w-3/4 rounded-lg" />
+            <div class="skeleton h-6 w-1/2 rounded-lg" />
           </div>
         </Show>
-        <Show when={translation()}>
-          <div class="mt-4">
-            <p class="text-sm font-semibold uppercase tracking-wide text-slate-500">{t().speakScreen.translation}</p>
-            <p class="mt-1 text-2xl font-semibold text-teal-900">{translation()}</p>
+
+        <Show when={heard() && !translating()}>
+          <div class="mt-5 rounded-xl bg-slate-50 p-4 ring-1 ring-inset ring-slate-200/70">
+            <p class="eyebrow">{t().speakScreen.recognized} · {source() === "ru" ? t().speakScreen.sourceRussian : t().speakScreen.sourceSpanish}</p>
+            <p class="mt-1.5 text-2xl font-semibold leading-snug">{heard()}</p>
+          </div>
+        </Show>
+        <Show when={translation() && !translating()}>
+          <div class="mt-3 rounded-xl bg-teal-50 p-4 ring-1 ring-inset ring-teal-800/15">
+            <p class="eyebrow">{t().speakScreen.translation} · {target() === "ru" ? t().speakScreen.sourceRussian : t().speakScreen.sourceSpanish}</p>
+            <p class="mt-1.5 text-2xl font-semibold leading-snug text-teal-900">{translation()}</p>
             <button
               type="button"
               onClick={() => {
@@ -181,53 +230,62 @@ export function SpeakPage() {
                   setSpeaking(true);
                 }
               }}
-              class="mt-3 flex min-h-12 items-center gap-2 rounded-lg border border-teal-800 px-5 text-base font-semibold text-teal-800 hover:bg-teal-50"
+              class="btn-secondary mt-4"
             >
-              <Icon name="volume" /> {speaking() ? t().speakScreen.stopSpeaking : t().speakScreen.speakAloud}
+              <Icon name="volume" size={20} /> {speaking() ? t().speakScreen.stopSpeaking : t().speakScreen.speakAloud}
             </button>
           </div>
         </Show>
-        <Show when={fallback()}>
-          <p role="alert" class="mt-4 text-lg font-medium text-amber-800">
-            {t().speakScreen.noOffline}
-          </p>
-          <p class="mt-1 text-base text-slate-600">{t().speakScreen.noOfflineHint}</p>
+        <Show when={fallback() && !translating()}>
+          <div class="mt-4">
+            <InlineStatus kind="error">{t().speakScreen.noOffline}</InlineStatus>
+            <p class="mt-2 text-base text-slate-600">{t().speakScreen.noOfflineHint}</p>
+          </div>
         </Show>
       </section>
 
-      <section class="rounded-xl bg-white p-5 shadow-sm">
-        <h2 class="text-xl font-bold">{t().speakScreen.phrasebookTitle}</h2>
-        <p class="mt-1 text-base text-slate-600">{t().speakScreen.phrasebookHint}</p>
-        <h3 class="mt-5 text-lg font-semibold">{t().speakScreen.studentPhrases}</h3>
-        <div class="mt-2 flex flex-col gap-2">
-          <For each={PHRASES.filter((p) => p.category === "student")}>
-            {(phrase) => (
-              <button
-                type="button"
-                onClick={() => void doTranslate(source() === "ru" ? phrase.ru : phrase.es)}
-                class="min-h-12 rounded-lg border border-slate-300 px-4 py-2 text-left text-lg hover:border-teal-800 hover:bg-teal-50"
-              >
-                <span class="font-semibold">{source() === "ru" ? phrase.ru : phrase.es}</span>
-                <span class="text-slate-500"> — {source() === "ru" ? phrase.es : phrase.ru}</span>
-              </button>
-            )}
-          </For>
+      <section class="card animate-fade-up p-5 sm:p-6">
+        <CardHeading icon="book" title={t().speakScreen.phrasebookTitle} hint={t().speakScreen.phrasebookHint} />
+        <div class="relative mt-4">
+          <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true">
+            <Icon name="search" size={20} />
+          </span>
+          <input
+            type="search"
+            class="input pl-11"
+            placeholder={t().speakScreen.phraseSearchPlaceholder}
+            aria-label={t().speakScreen.phraseSearch}
+            value={query()}
+            onInput={(e) => setQuery(e.currentTarget.value)}
+          />
         </div>
-        <h3 class="mt-5 text-lg font-semibold">{t().speakScreen.teacherPhrases}</h3>
-        <div class="mt-2 flex flex-col gap-2">
-          <For each={PHRASES.filter((p) => p.category === "teacher")}>
-            {(phrase) => (
-              <button
-                type="button"
-                onClick={() => void doTranslate(source() === "ru" ? phrase.ru : phrase.es)}
-                class="min-h-12 rounded-lg border border-slate-300 px-4 py-2 text-left text-lg hover:border-teal-800 hover:bg-teal-50"
-              >
-                <span class="font-semibold">{source() === "ru" ? phrase.ru : phrase.es}</span>
-                <span class="text-slate-500"> — {source() === "ru" ? phrase.es : phrase.ru}</span>
-              </button>
-            )}
-          </For>
+        <div class="mt-3 flex flex-wrap gap-2" role="group" aria-label={t().speakScreen.phrasebookTitle}>
+          {filterButton("all", t().speakScreen.phraseAll)}
+          {filterButton("student", t().speakScreen.studentPhrases)}
+          {filterButton("teacher", t().speakScreen.teacherPhrases)}
         </div>
+        <Show
+          when={filteredPhrases().length > 0}
+          fallback={<p class="mt-4 rounded-xl bg-slate-50 px-4 py-3 text-base text-slate-600">{t().speakScreen.noPhrases}</p>}
+        >
+          <div class="mt-4 flex flex-col gap-2">
+            <For each={filteredPhrases()}>
+              {(phrase) => (
+                <button
+                  type="button"
+                  onClick={() => void doTranslate(source() === "ru" ? phrase.ru : phrase.es)}
+                  class="card-interactive flex min-h-12 items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-left"
+                >
+                  <span class="text-lg leading-snug">
+                    <span class="font-semibold text-teal-950">{source() === "ru" ? phrase.ru : phrase.es}</span>
+                    <span class="text-slate-500"> — {source() === "ru" ? phrase.es : phrase.ru}</span>
+                  </span>
+                  <span class="shrink-0 text-teal-700" aria-hidden="true"><Icon name="volume" size={20} /></span>
+                </button>
+              )}
+            </For>
+          </div>
+        </Show>
       </section>
     </div>
   );
