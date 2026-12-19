@@ -2,7 +2,7 @@ import { createSignal, For, onCleanup, Show } from "solid-js";
 import { useI18n } from "../i18n";
 import { translateText } from "../lib/translate";
 import { Icon } from "../components/Icon";
-import { CardHeading, InlineStatus, PageHeader, StepBadge } from "../components/ui";
+import { InlineStatus, StepBadge } from "../components/ui";
 
 interface OcrBlock {
   text: string;
@@ -38,10 +38,7 @@ export function ReadPage() {
     setError("");
     setDenied(false);
     try {
-      const media = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: "environment" },
-        audio: false,
-      });
+      const media = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
       setStream(media);
       if (videoRef) videoRef.srcObject = media;
     } catch {
@@ -110,9 +107,9 @@ export function ReadPage() {
     ctx.fillRect(0, 0, 800, 600);
     ctx.fillStyle = "#12312f";
     ctx.font = "bold 44px sans-serif";
-    ctx.fillText(t().readScreen.sampleLine1, 60, 140);
-    ctx.fillText(t().readScreen.sampleLine2, 60, 280);
-    ctx.fillText(t().readScreen.sampleLine3, 60, 420);
+    ctx.fillText("La biblioteca abre a las nueve.", 60, 140);
+    ctx.fillText("Hoy leemos el capítulo tres.", 60, 280);
+    ctx.fillText("Escribe tu nombre en la ficha.", 60, 420);
     const dataUrl = canvas.toDataURL("image/png");
     setPhoto(dataUrl);
     void runOcr(dataUrl, 800, 600);
@@ -133,7 +130,7 @@ export function ReadPage() {
 
   return (
     <div class="space-y-5">
-      <PageHeader eyebrow={t().readScreen.eyebrow} title={t().readScreen.title} subtitle={t().readScreen.subtitle} />
+      <h1 class="text-3xl font-bold tracking-tight text-teal-950 sm:text-4xl">{t().readScreen.title}</h1>
 
       <ol class="card animate-fade-up flex items-center gap-2 px-4 py-3 sm:gap-4 sm:px-5" aria-label={t().readScreen.title}>
         {steps().map((s, i) => (
@@ -156,25 +153,17 @@ export function ReadPage() {
           )}
           {stream() && (
             <>
-              <button type="button" onClick={capture} class="btn-primary">
-                {t().readScreen.capture}
-              </button>
-              <button type="button" onClick={stopCamera} class="btn-secondary">
-                {t().readScreen.stopCamera}
-              </button>
+              <button type="button" onClick={capture} class="btn-primary">{t().readScreen.capture}</button>
+              <button type="button" onClick={stopCamera} class="btn-secondary">{t().readScreen.stopCamera}</button>
             </>
           )}
           <button type="button" onClick={samplePage} class="btn-secondary">
-            <Icon name="book" size={20} /> {t().readScreen.samplePage}
+            <Icon name="play" size={20} /> {t().readScreen.samplePage}
           </button>
         </div>
-        <div class="mt-4 flex flex-col gap-1 text-base text-slate-600">
-          <p>{t().readScreen.cameraHint}</p>
-          <p>{t().readScreen.sampleHint}</p>
-          <p class="flex items-center gap-2 text-sm text-slate-500">
-            <Icon name="shield" size={16} /> {t().readScreen.httpsNote}
-          </p>
-        </div>
+        <p class="mt-3 flex items-center gap-2 text-sm font-semibold text-slate-500">
+          <Icon name="shield" size={16} /> {t().readScreen.httpsNote}
+        </p>
 
         {stream() && (
           <div class="relative mt-5 overflow-hidden rounded-xl border border-slate-200 bg-black">
@@ -192,10 +181,7 @@ export function ReadPage() {
                 <For each={blocks()}>
                   {(block) =>
                     block.translation ? (
-                      <div
-                        class="absolute rounded-md bg-teal-950/90 px-2 py-1 text-sm font-semibold leading-snug text-white shadow-md backdrop-blur-sm"
-                        style={{ left: `${block.x}%`, top: `${block.y}%`, width: `${Math.max(block.width, 20)}%` }}
-                      >
+                      <div class="absolute rounded-md bg-teal-950/90 px-2 py-1 text-sm font-semibold leading-snug text-white shadow-md backdrop-blur-sm" style={{ left: `${block.x}%`, top: `${block.y}%`, width: `${Math.max(block.width, 20)}%` }}>
                         {block.translation}
                       </div>
                     ) : null
@@ -204,9 +190,7 @@ export function ReadPage() {
               </Show>
               <Show when={running()}>
                 <div class="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-white/70 backdrop-blur-sm" role="status">
-                  <div class="h-2 w-48 overflow-hidden rounded-full bg-slate-200">
-                    <div class="skeleton h-full w-full rounded-full" />
-                  </div>
+                  <div class="h-2 w-48 overflow-hidden rounded-full bg-slate-200"><div class="skeleton h-full w-full rounded-full" /></div>
                   <p class="text-base font-semibold text-teal-900">{t().readScreen.ocrRunning}</p>
                 </div>
               </Show>
@@ -219,9 +203,7 @@ export function ReadPage() {
 
         {running() && !photo() && (
           <div class="mt-5 flex items-center gap-3 rounded-xl bg-teal-50 px-4 py-3" role="status">
-            <div class="h-2 flex-1 overflow-hidden rounded-full bg-teal-100">
-              <div class="skeleton h-full w-full rounded-full" />
-            </div>
+            <div class="h-2 flex-1 overflow-hidden rounded-full bg-teal-100"><div class="skeleton h-full w-full rounded-full" /></div>
             <p class="text-base font-semibold text-teal-900">{t().readScreen.ocrRunning}</p>
           </div>
         )}
@@ -243,15 +225,15 @@ export function ReadPage() {
 
       <Show when={blocks().length > 0}>
         <section class="card animate-fade-up p-5 sm:p-6">
-          <CardHeading icon="read" title={t().readScreen.blocksTitle} hint={t().readScreen.overlayNote} />
+          <h2 class="flex items-center gap-2 text-xl font-bold text-teal-950">
+            <Icon name="read" size={22} /> {t().readScreen.blocksTitle}
+          </h2>
           <div class="mt-4 flex flex-col gap-3">
             <For each={blocks()}>
               {(block, i) => (
-                <article class="rounded-xl border border-slate-200 p-4 transition-shadow hover:shadow-md">
+                <article class="rounded-xl border border-slate-200 p-4">
                   <div class="flex items-start gap-3">
-                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-teal-50 text-sm font-bold text-teal-800 ring-1 ring-inset ring-teal-800/15" aria-hidden="true">
-                      {i() + 1}
-                    </span>
+                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-teal-50 text-sm font-bold text-teal-800 ring-1 ring-inset ring-teal-800/15" aria-hidden="true">{i() + 1}</span>
                     <div class="min-w-0">
                       <p class="eyebrow">{t().readScreen.originalText}</p>
                       <p class="mt-1 text-lg leading-snug">{block.text}</p>

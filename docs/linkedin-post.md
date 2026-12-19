@@ -8,7 +8,7 @@ Two new students joined our school this term. They speak Russian. The class spea
 
 On day one, they could follow almost nothing: not the teacher, not the board, not the worksheet. That is the whole problem, and it is a problem a small tool can actually help with.
 
-So I built **WelcomeClass**: a simple web app that opens straight into the class, with three big screens.
+So I built **WelcomeClass**: a simple web app that opens straight into the class, with three big screens. It is visual first: almost no text to read, one clear action per screen, and a one-tap demo that shows the value in under a minute — no setup, no camera, no microphone.
 
 **Class** shows live translated captions from the teacher, through a Whisperr broadcast room. The teacher speaks Spanish; the students read in Russian.
 
@@ -20,7 +20,7 @@ What is real, what is limited, and what is mocked: the Whisperr rooms are real, 
 
 The stack: Solid 2 (start mode via @solidjs/vite-plugin), Vite, Hono as Vercel Functions, Vercel, Node 26, and i18n in English and Spanish. No accounts, no analytics by default, and the app stores no audio or photos.
 
-Teacher setup comes in two flavors. Phone: open Whisperr, set Spanish to Russian, turn on Share Link, paste the room link, show the student QR code. Or PC plus microphone: same flow in the Whisperr Web App, with a stable room link and a proper microphone. Both are written out step by step in the app.
+Teacher setup comes in two flavors. Phone: open Whisperr, set Spanish to Russian, turn on Share Link, paste the room link, show the student QR code. Or PC plus microphone: same flow in the Whisperr Web App, with a stable room link and a proper microphone. The full guide lives in the repo (docs/teacher-guide.md); the app itself keeps only three visual steps, so teachers are not reading a manual in the middle of a lesson.
 
 Live demo: https://welcomeclass.vercel.app
 Code: https://github.com/datoga/welcomeclass

@@ -9,6 +9,7 @@ export type IconName =
   | "qr"
   | "external"
   | "play"
+  | "pause"
   | "stop"
   | "volume"
   | "copy"
@@ -37,6 +38,7 @@ const PATHS: Record<IconName, string> = {
   qr: "M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h3v3h-3z M20 14v6h-6",
   external: "M14 4h6v6 M20 4l-9 9 M18 13v6H5V6h6",
   play: "M7 4l13 8-13 8z",
+  pause: "M8 5v14 M16 5v14",
   stop: "M6 6h12v12H6z",
   volume: "M4 9v6h4l5 4V5L8 9z M16 9a4 4 0 0 1 0 6 M18.5 6.5a8 8 0 0 1 0 11",
   copy: "M9 9h11v11H9z M5 15V4h11",

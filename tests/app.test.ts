@@ -4,6 +4,7 @@ import { es } from "../src/i18n/locales/es";
 import { flattenKeys } from "../src/i18n";
 import { isWhisperrRoomUrl } from "../src/lib/whisperr";
 import { findPhraseTranslation, PHRASES } from "../src/lib/phrasebook";
+import { DEMO_CAPTIONS, DEMO_PHRASE_IDS, demoCaption } from "../src/lib/demo";
 
 describe("i18n key parity", () => {
   it("en and es have the same keys", () => {
@@ -39,6 +40,24 @@ describe("Whisperr URL validation", () => {
     expect(isWhisperrRoomUrl("not a url")).toBe(false);
     expect(isWhisperrRoomUrl("")).toBe(false);
     expect(isWhisperrRoomUrl("https://evilwhisperr.co/app/room?id=1")).toBe(false);
+  });
+});
+
+describe("demo content", () => {
+  it("has a realistic caption stream in Spanish with Russian translation", () => {
+    expect(DEMO_CAPTIONS.length).toBeGreaterThanOrEqual(4);
+    for (const caption of DEMO_CAPTIONS) {
+      expect(caption.es.trim()).not.toBe("");
+      expect(caption.ru.trim()).not.toBe("");
+    }
+    expect(demoCaption(0)).toEqual(DEMO_CAPTIONS[0]);
+    expect(demoCaption(DEMO_CAPTIONS.length)).toEqual(DEMO_CAPTIONS[0]);
+  });
+
+  it("demo phrases all exist in the phrasebook", () => {
+    for (const id of DEMO_PHRASE_IDS) {
+      expect(PHRASES.some((p) => p.id === id)).toBe(true);
+    }
   });
 });
 

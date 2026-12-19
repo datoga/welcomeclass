@@ -27,6 +27,20 @@ Screenshots coming soon. The three screens are Class, Speak, and Read, with Teac
 - `docs/screenshots/speak.png` (placeholder)
 - `docs/screenshots/read.png` (placeholder)
 
+## Try the demo (no setup)
+
+Open the live demo and it starts in Class with a realistic lesson already
+playing: Spanish captions with the Russian translation underneath, clearly
+labelled Demo. No Whisperr room, camera, or microphone needed.
+
+- **Class:** tap Play / Next on the demo caption stream.
+- **Speak:** tap a demo phrase to hear and see it translated instantly.
+- **Read:** tap "Demo page" — a sample Spanish page is read by OCR and
+  translated in one tap.
+
+The demo never pretends to be live: demo content is labelled Demo, a live
+class is labelled Live.
+
 ## How it works
 
 1. The teacher starts a Whisperr broadcast: source language Spanish, target language Russian, Share Link on.
@@ -38,27 +52,10 @@ Translation works in layers: the built-in phrasebook and dictionary first, an op
 
 ## Teacher setup
 
-### Flavor A: teacher phone
-
-1. Open Whisperr on the phone and sign in.
-2. Set the source language to Spanish and the target language to Russian.
-3. Turn on Share Link / Broadcast.
-4. Copy the room link.
-5. Paste the room link into WelcomeClass Teacher setup.
-6. Generate the student QR code and show it on the board or print it.
-7. Place the phone close to the teacher. Prefer a lapel microphone or Bluetooth headset if available.
-8. Turn on Do Not Disturb, check the battery, and test one sentence before class.
-
-### Flavor B: teacher PC plus microphone
-
-1. Open the Whisperr Web App on the PC and sign in.
-2. Select the correct microphone input. Prefer a USB, wired, or lapel microphone.
-3. Set the source language to Spanish and the target language to Russian.
-4. Turn on Share Link.
-5. Copy the stable room link (on the web app the link stays the same between broadcasts).
-6. Paste the room link into WelcomeClass Teacher setup.
-7. Project the student QR code.
-8. Test microphone gain, echo, and distance from students before the lesson.
+Three steps in the app: paste the room link, show the student QR code,
+restart the broadcast when the free session stops (~2 min). Two flavours
+— teacher phone, or PC plus microphone — plus the restart checklist and
+troubleshooting live in the full guide: [`docs/teacher-guide.md`](docs/teacher-guide.md).
 
 ## Whisperr free limit and restart flow
 
