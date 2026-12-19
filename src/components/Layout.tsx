@@ -88,7 +88,7 @@ export function Layout(props: { children: JSX.Element }) {
         </nav>
         <div class="mt-auto flex flex-col gap-1 pt-6">
           <p class="px-4 pb-2 text-xs font-bold uppercase tracking-widest text-teal-300/70">WelcomeClass</p>
-          <a href="/app/teacher" class={secondaryClass("/app/teacher")} aria-current={isActive("/app/teacher") ? "page" : undefined}>
+          <a href="/teach" class={secondaryClass("/teach")} aria-current={isActive("/teach") ? "page" : undefined}>
             <Icon name="teacher" size={20} /> {t().nav.teacher}
           </a>
           <a href="/app/about" class={secondaryClass("/app/about")} aria-current={isActive("/app/about") ? "page" : undefined}>
@@ -110,7 +110,7 @@ export function Layout(props: { children: JSX.Element }) {
         </header>
         <main class="mx-auto w-full max-w-3xl flex-1 px-4 pb-10 pt-6 sm:px-6 lg:pt-10">{props.children}</main>
         <footer class="mx-auto w-full max-w-3xl px-4 pb-2 pt-2 text-center text-sm text-slate-500 lg:hidden">
-          <a href="/app/teacher" class="font-semibold text-teal-800 underline underline-offset-2">{t().nav.teacher}</a>
+          <a href="/teach" class="font-semibold text-teal-800 underline underline-offset-2">{t().nav.teacher}</a>
           <span class="mx-2 text-slate-300">·</span>
           <a href="/app/about" class="font-semibold text-teal-800 underline underline-offset-2">{t().nav.about}</a>
         </footer>

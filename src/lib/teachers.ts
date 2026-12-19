@@ -15,7 +15,7 @@ export const ACTIVE_TEACHER_STORAGE_KEY = "welcomeclass:active-teacher-id";
  * Accepts, in order:
  * - a Whisperr room URL directly,
  * - a WelcomeClass app link carrying the room, e.g.
- *   https://welcomeclass.vercel.app/?room=<encoded-whisperr-room-url>
+ *   https://welcomeclass.vercel.app/app?room=<encoded-whisperr-room-url>
  *   (any host is fine as long as the `room` param is a valid room URL,
  *   which covers the deployed domain and localhost),
  * - the same app link without a scheme.

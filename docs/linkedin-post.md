@@ -20,7 +20,7 @@ What is real, what is limited, and what is mocked: the Whisperr rooms are real, 
 
 The stack: Solid 2 (start mode via @solidjs/vite-plugin), Vite, Hono as Vercel Functions, Vercel, Node 26, and i18n in English and Spanish. No accounts, no analytics by default, and the app stores no audio or photos.
 
-Teacher setup comes in two flavors. Phone: open Whisperr, set Spanish to Russian, turn on Share Link, paste the room link, show the student QR code. Or PC plus microphone: same flow in the Whisperr Web App, with a stable room link and a proper microphone. The full guide lives in the repo (docs/teacher-guide.md); the app itself keeps only three visual steps, so teachers are not reading a manual in the middle of a lesson.
+Teachers get their own area at /teach, separate from the student app: room and class management, a large student QR with a board view for projecting, the session timer and restart checklist, and quick fixes. Teacher setup comes in two flavors. Phone: open Whisperr, set Spanish to Russian, turn on Share Link, paste the room link, show the student QR code. Or PC plus microphone: same flow in the Whisperr Web App, with a stable room link and a proper microphone. The full guide lives in the repo (docs/teacher-guide.md); the portal itself keeps only three visual steps, so teachers are not reading a manual in the middle of a lesson.
 
 Students join by scanning the teacher's QR code from the Class screen, or by opening the app link. A student can save several named teachers on their own device and switch between them with one tap — no accounts, everything stays in the browser.
 

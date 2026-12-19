@@ -11,13 +11,13 @@ A new student arrives mid-term. The teacher speaks Spanish, the board is in Span
 
 ## The solution
 
-WelcomeClass has two parts: a home page at `/` that presents the project with a one-tap demo, and the app itself at `/app`, which opens straight into the class, with no accounts.
+WelcomeClass has three parts: a home page at `/` that presents the project with a one-tap demo, the app itself at `/app`, which opens straight into the class, with no accounts, and a dedicated teacher portal at `/teach`.
 
 - **Class:** live translated captions from the teacher through a Whisperr broadcast room. The teacher speaks Spanish; students read in Russian.
 - **Speak:** short spoken exchanges. A large microphone button, speech recognition, text-to-speech, and a classroom phrasebook (Russian to Spanish and Spanish to Russian).
 - **Read:** point the camera at a book page, worksheet, or board note. On-device OCR reads the page and translates it, with translated blocks shown over the photo when their position is known.
 
-Routes: `/` is the home page (project, demo, teacher setup summary). `/app` is the app (Class), with `/app/speak`, `/app/read`, `/app/teacher`, and `/app/about` under it. The old paths (`/speak`, `/read`, `/teacher`, `/about`) redirect to their `/app` equivalents, and old `/?room=...` links redirect to `/app?room=...`.
+Routes: `/` is the home page (project, demo, teacher setup summary, with links to both the student app and the teacher area). `/app` is the student app (Class), with `/app/speak`, `/app/read`, and `/app/about` under it. `/teach` is the dedicated teacher portal, with its own shell: room and class management, a large student QR with a board view, the session timer and restart checklist, quick fixes, and a link to the full guide. The old paths `/teacher` and `/app/teacher` redirect to `/teach`; `/speak`, `/read`, and `/about` redirect to their `/app` equivalents, and old `/?room=...` links redirect to `/app?room=...`.
 
 The interface is in English or Spanish (EN/ES switcher, saved in the browser), and Russian appears only as student-facing translation content.
 
@@ -56,10 +56,15 @@ Translation works in layers: the built-in phrasebook and dictionary first, an op
 
 ## Teacher setup
 
-Three steps in the app: paste the room link, show the student QR code,
-restart the broadcast when the free session stops (~2 min). Two flavours
-— teacher phone, or PC plus microphone — plus the restart checklist and
-troubleshooting live in the full guide: [`docs/teacher-guide.md`](docs/teacher-guide.md).
+The teacher portal lives at `/teach`, separate from the student app:
+three steps (paste the room link, show the student QR code, restart the
+broadcast when the free session stops ~2 min), a large QR with a
+"Show on board" view, the session timer and restart checklist, saved
+classes/teachers, and quick fixes. Two flavours — teacher phone, or PC
+plus microphone — plus the full restart checklist and troubleshooting
+live in the full guide: [`docs/teacher-guide.md`](docs/teacher-guide.md).
+The portal shares the same browser-only teacher/room data as the
+student app, so a room saved in one shows in the other.
 
 Students can also scan a teacher's QR code from the Class screen
 ("Scan QR") and save several named teachers on the device, switching

@@ -31,7 +31,9 @@ export function QrCode(props: { value: string; size?: number }) {
           alt={t().classScreen.qrTitle}
           width={props.size ?? 256}
           height={props.size ?? 256}
-          class="mx-auto h-auto w-56 rounded-xl border border-slate-200 bg-white p-3 shadow-sm"
+          class={`mx-auto h-auto rounded-xl border border-slate-200 bg-white p-3 shadow-sm ${
+            (props.size ?? 256) >= 320 ? "w-72 sm:w-80" : "w-56"
+          }`}
         />
         <a
           href={dataUrl()}

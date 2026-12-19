@@ -1,3 +1,6 @@
+// Legacy teacher setup inside the student app. The dedicated teacher
+// portal at /teach (src/pages/Teach.tsx) is now the teacher area;
+// /app/teacher and /teacher redirect there. Kept for reference.
 import { createSignal } from "solid-js";
 import { useI18n } from "../i18n";
 import { appUrlWithRoom, clearRoomUrl, loadRoomUrl } from "../lib/whisperr";

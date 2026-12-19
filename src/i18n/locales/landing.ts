@@ -10,6 +10,7 @@ export const landingEn = {
     subtitle: "Live captions, spoken exchanges, and reading help for Russian-speaking students in Spain.",
     openApp: "Open the app",
     tryDemo: "Try the demo",
+    teacherArea: "Teacher area",
   },
   problem: {
     title: "A new student, a new language",
@@ -64,6 +65,7 @@ export const landingEn = {
     pcPoint3: "Stable link · project the QR",
     guide: "Full guide",
     guideHint: "Phone, PC + mic, restart, troubleshooting.",
+    openTeach: "Open teacher area",
   },
   limits: {
     title: "Honest limits",
@@ -80,6 +82,7 @@ export const landingEn = {
     github: "GitHub",
     guide: "Teacher guide",
     openApp: "Open the app",
+    teacherArea: "Teacher area",
   },
 };
 
@@ -92,6 +95,7 @@ export const landingEs: LandingLocale = {
     subtitle: "Subtítulos en directo, intercambios hablados y ayuda para leer, para estudiantes rusohablantes en España.",
     openApp: "Abrir la app",
     tryDemo: "Probar la demo",
+    teacherArea: "Área docente",
   },
   problem: {
     title: "Un alumno nuevo, un idioma nuevo",
@@ -146,6 +150,7 @@ export const landingEs: LandingLocale = {
     pcPoint3: "Enlace estable · proyecta el QR",
     guide: "Guía completa",
     guideHint: "Teléfono, PC + micrófono, reinicio, problemas.",
+    openTeach: "Abrir el área docente",
   },
   limits: {
     title: "Límites claros",
@@ -162,5 +167,6 @@ export const landingEs: LandingLocale = {
     github: "GitHub",
     guide: "Guía del docente",
     openApp: "Abrir la app",
+    teacherArea: "Área docente",
   },
 };

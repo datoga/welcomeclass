@@ -14,9 +14,19 @@ this document is the long version. Live demo: https://welcomeclass.vercel.app
 
 No student account is needed. Students open a link or scan a QR code.
 
+## The teacher portal (/teach)
+
+Teacher setup now has its own area at https://welcomeclass.vercel.app/teach,
+separate from the student app at /app: room and class management, a large
+student QR with a "Show on board" view for projecting, the session timer
+and restart checklist, and quick fixes. The old Teacher setup links
+(/teacher, /app/teacher) redirect there. It shares the same browser-only
+teacher/room data as the student app, so a room saved in one shows in
+the other.
+
 ## Students: scan the teacher QR, save named teachers
 
-Each teacher shows their own student QR code (Teacher setup → Student QR,
+Each teacher shows their own student QR code (Teacher area → Student QR,
 or the Class screen once a room is connected). The code opens this app
 with that teacher's room link in it.
 
@@ -36,7 +46,7 @@ active teacher also disconnects that class).
 
 ## Quick start (3 steps)
 
-1. **Room link** — paste the Whisperr room link in Teacher setup.
+1. **Room link** — paste the Whisperr room link in the Teacher area (/teach).
 2. **Student QR** — show the QR code on the board or print it.
 3. **Restart** — free Whisperr sessions can stop after about 2 minutes;
    restart the broadcast and, if the link changed, paste the new link.

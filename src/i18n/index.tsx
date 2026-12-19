@@ -3,13 +3,14 @@ import type { JSX } from "@solidjs/web";
 import { en, type Locale } from "./locales/en";
 import { es } from "./locales/es";
 import { landingEn, landingEs, type LandingLocale } from "./locales/landing";
+import { teachEn, teachEs, type TeachLocale } from "./locales/teach";
 
 export type Language = "en" | "es";
-/** Full locale: in-app strings plus the landing page strings. */
-export type AppLocale = Locale & { landing: LandingLocale };
+/** Full locale: in-app strings plus the landing and teacher-portal strings. */
+export type AppLocale = Locale & { landing: LandingLocale; teach: TeachLocale };
 export const LOCALES: Record<Language, AppLocale> = {
-  en: { ...en, landing: landingEn },
-  es: { ...es, landing: landingEs },
+  en: { ...en, landing: landingEn, teach: teachEn },
+  es: { ...es, landing: landingEs, teach: teachEs },
 };
 const STORAGE_KEY = "welcomeclass:language";
 

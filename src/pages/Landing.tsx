@@ -73,6 +73,9 @@ export function LandingPage() {
             <span class="text-lg font-bold tracking-tight">{t().app.name}</span>
           </a>
           <div class="flex items-center gap-2">
+            <a href="/teach" class="btn-secondary hidden !min-h-11 px-5 py-2 text-sm sm:inline-flex">
+              {t().landing.hero.teacherArea}
+            </a>
             <a href="/app" class="btn-primary hidden !min-h-11 px-5 py-2 text-sm sm:inline-flex">
               {t().landing.hero.openApp}
             </a>
@@ -95,6 +98,9 @@ export function LandingPage() {
             </a>
             <a href="#demo" class="btn-secondary">
               <Icon name="play" size={20} /> {t().landing.hero.tryDemo}
+            </a>
+            <a href="/teach" class="btn-secondary">
+              <Icon name="teacher" size={20} /> {t().landing.hero.teacherArea}
             </a>
           </div>
         </section>
@@ -261,7 +267,10 @@ export function LandingPage() {
             ))}
           </div>
           <div class="mt-4 flex flex-wrap items-center gap-3">
-            <a href={GUIDE_URL} target="_blank" rel="noreferrer" class="btn-primary">
+            <a href="/teach" class="btn-primary">
+              {t().landing.teacher.openTeach} <Icon name="arrow" size={20} />
+            </a>
+            <a href={GUIDE_URL} target="_blank" rel="noreferrer" class="btn-secondary">
               {t().landing.teacher.guide} <Icon name="external" size={20} />
             </a>
             <span class="text-base font-semibold text-slate-600">{t().landing.teacher.guideHint}</span>
@@ -297,6 +306,7 @@ export function LandingPage() {
           <span class="text-base font-bold">{t().app.name}</span>
           <div class="flex flex-wrap gap-2">
             <a href="/app" class="btn-secondary !min-h-11 px-4 py-2 text-sm">{t().landing.footer.openApp}</a>
+            <a href="/teach" class="btn-secondary !min-h-11 px-4 py-2 text-sm">{t().landing.footer.teacherArea}</a>
             <a href={REPO_URL} target="_blank" rel="noreferrer" class="btn-secondary !min-h-11 px-4 py-2 text-sm">
               {t().landing.footer.github} <Icon name="external" size={16} />
             </a>
