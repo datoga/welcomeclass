@@ -11,11 +11,13 @@ A new student arrives mid-term. The teacher speaks Spanish, the board is in Span
 
 ## The solution
 
-WelcomeClass is a calm, simple web app with three large screens. It opens straight into the class, with no landing page and no accounts.
+WelcomeClass has two parts: a home page at `/` that presents the project with a one-tap demo, and the app itself at `/app`, which opens straight into the class, with no accounts.
 
 - **Class:** live translated captions from the teacher through a Whisperr broadcast room. The teacher speaks Spanish; students read in Russian.
 - **Speak:** short spoken exchanges. A large microphone button, speech recognition, text-to-speech, and a classroom phrasebook (Russian to Spanish and Spanish to Russian).
 - **Read:** point the camera at a book page, worksheet, or board note. On-device OCR reads the page and translates it, with translated blocks shown over the photo when their position is known.
+
+Routes: `/` is the home page (project, demo, teacher setup summary). `/app` is the app (Class), with `/app/speak`, `/app/read`, `/app/teacher`, and `/app/about` under it. The old paths (`/speak`, `/read`, `/teacher`, `/about`) redirect to their `/app` equivalents, and old `/?room=...` links redirect to `/app?room=...`.
 
 The interface is in English or Spanish (EN/ES switcher, saved in the browser), and Russian appears only as student-facing translation content.
 
@@ -29,9 +31,11 @@ Screenshots coming soon. The three screens are Class, Speak, and Read, with Teac
 
 ## Try the demo (no setup)
 
-Open the live demo and it starts in Class with a realistic lesson already
-playing: Spanish captions with the Russian translation underneath, clearly
-labelled Demo. No Whisperr room, camera, or microphone needed.
+Open the home page and the demo is right there: a realistic lesson playing
+with Spanish captions and the Russian translation underneath, tap-a-phrase
+Speak demo, and a sample Read page, all clearly labelled Demo. Open `/app`
+and it starts in Class with the same demo running until a live room is
+connected. No Whisperr room, camera, or microphone needed.
 
 - **Class:** tap Play / Next on the demo caption stream.
 - **Speak:** tap a demo phrase to hear and see it translated instantly.
@@ -45,7 +49,7 @@ class is labelled Live.
 
 1. The teacher starts a Whisperr broadcast: source language Spanish, target language Russian, Share Link on.
 2. The teacher pastes the room link into **Teacher setup**. A student QR code is generated.
-3. Students scan the teacher's QR code with the camera in the app (Class → Scan QR), or open the app link with `?room=<encoded-whisperr-room-url>`, and land on the Class screen with the live room connected. A student can save several named teachers (for example "Ana — Maths" and "Carlos — Science") and switch between them with one tap; teachers are stored only in that browser's localStorage, with no accounts and nothing sent to a server.
+3. Students scan the teacher's QR code with the camera in the app (Class → Scan QR), or open the app link with `/app?room=<encoded-whisperr-room-url>`, and land on the Class screen with the live room connected. A student can save several named teachers (for example "Ana — Maths" and "Carlos — Science") and switch between them with one tap; teachers are stored only in that browser's localStorage, with no accounts and nothing sent to a server.
 4. Students follow the captions, use Speak for quick questions, and Read for pages and worksheets.
 
 Translation works in layers: the built-in phrasebook and dictionary first, an optional translation provider through the Hono API second, and a clear "No offline translation for this phrase yet" message when neither can help. The app is fully usable with the phrasebook alone.

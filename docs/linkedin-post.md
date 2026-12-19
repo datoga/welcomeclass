@@ -8,7 +8,7 @@ Two new students joined our school this term. They speak Russian. The class spea
 
 On day one, they could follow almost nothing: not the teacher, not the board, not the worksheet. That is the whole problem, and it is a problem a small tool can actually help with.
 
-So I built **WelcomeClass**: a simple web app that opens straight into the class, with three big screens. It is visual first: almost no text to read, one clear action per screen, and a one-tap demo that shows the value in under a minute — no setup, no camera, no microphone.
+So I built **WelcomeClass**: a simple web app with a home page that presents the project and a one-tap demo, and the app itself at `/app`, which opens straight into the class, with three big screens. It is visual first: almost no text to read, one clear action per screen, and a one-tap demo that shows the value in under a minute — no setup, no camera, no microphone.
 
 **Class** shows live translated captions from the teacher, through a Whisperr broadcast room. The teacher speaks Spanish; the students read in Russian.
 
@@ -24,7 +24,7 @@ Teacher setup comes in two flavors. Phone: open Whisperr, set Spanish to Russian
 
 Students join by scanning the teacher's QR code from the Class screen, or by opening the app link. A student can save several named teachers on their own device and switch between them with one tap — no accounts, everything stays in the browser.
 
-Live demo: https://welcomeclass.vercel.app
+Home and live demo: https://welcomeclass.vercel.app — the app itself lives at https://welcomeclass.vercel.app/app
 Code: https://github.com/datoga/welcomeclass
 
 I would love feedback from teachers who have newly arrived students in class, and from developers who have built classroom tools: what is missing, what would break on day one, and what would you add first?
