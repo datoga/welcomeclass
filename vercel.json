@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "./node_modules/.bin/vite build",
+  "framework": null,
+  "installCommand": "npx -y pnpm@12.30.1 install",
+  "outputDirectory": "dist/client",
+  "rewrites": [
+    {
+      "destination": "/index.html",
+      "source": "/(.*)"
+    }
+  ]
+}
